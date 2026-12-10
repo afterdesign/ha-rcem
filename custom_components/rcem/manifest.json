@@ -1,7 +1,7 @@
 {
   "domain": "rcem",
   "name": "RCEm (PSE)",
-  "codeowners": [],
+  "codeowners": ["@afterdesign"],
   "config_flow": true,
   "dependencies": ["recorder"],
   "documentation": "https://github.com/afterdesign/ha-rcem",
