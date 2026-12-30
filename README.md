@@ -92,7 +92,7 @@ entities:
 ### Wykres miesięcznego zarobku
 
 Każdy miesiąc liczony jest RCEm tego miesiąca. Miesiące jeszcze nieopublikowane przez PSE
-są szacowane ostatnią ceną i przeliczane po publikacji.
+są szacowane [wybraną metodą](#jak-szacowana-jest-rcem) i przeliczane po publikacji.
 
 ```yaml
 type: statistics-graph
