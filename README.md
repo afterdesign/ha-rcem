@@ -144,7 +144,9 @@ przychód liczony po RCEm, również przeliczony wstecz po publikacji ceny.
 ## Rozwój
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest-homeassistant-custom-component
-.venv/bin/pytest tests
+./scripts/test.sh min         # testy na najstarszej obsługiwanej wersji HA (z hacs.json)
+./scripts/test.sh latest      # testy na najnowszej, dla której jest pakiet testowy
 ./scripts/sync_installer.sh   # kopiuje integrację do aplikacji instalacyjnej, przed każdym wydaniem
 ```
+
+Testy wymagają `uv` i `jq`.

@@ -3,6 +3,8 @@ name: Validate
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
 
 jobs:
   hassfest:
@@ -19,14 +21,16 @@ jobs:
           category: integration
 
   tests:
+    name: tests (HA ${{ matrix.ha }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ha: [min, latest]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.14"
-      - run: pip install pytest-homeassistant-custom-component
-      - run: pytest tests
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: ./scripts/test.sh ${{ matrix.ha }}
 
   installer-in-sync:
     runs-on: ubuntu-latest
