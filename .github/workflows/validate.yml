@@ -20,13 +20,25 @@ jobs:
         with:
           category: integration
 
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      ha: ${{ steps.list.outputs.ha }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          ha=$(./scripts/test.sh --list)
+          echo "ha=$ha" | tee -a "$GITHUB_OUTPUT"
+
   tests:
     name: tests (HA ${{ matrix.ha }})
+    needs: versions
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        ha: [min, latest]
+        ha: ${{ fromJSON(needs.versions.outputs.ha) }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

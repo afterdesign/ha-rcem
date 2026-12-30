@@ -144,8 +144,9 @@ przychód liczony po RCEm, również przeliczony wstecz po publikacji ceny.
 ## Rozwój
 
 ```bash
-./scripts/test.sh min         # testy na najstarszej obsługiwanej wersji HA (z hacs.json)
-./scripts/test.sh latest      # testy na najnowszej, dla której jest pakiet testowy
+./scripts/test.sh             # testy na najnowszym HA
+./scripts/test.sh 2025.11.0   # testy na wybranej wersji HA
+./scripts/test.sh --list      # wersje sprawdzane na GitHubie, od minimum z hacs.json
 ./scripts/sync_installer.sh   # kopiuje integrację do aplikacji instalacyjnej, przed każdym wydaniem
 ```
 

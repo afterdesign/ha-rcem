@@ -15,13 +15,15 @@ from homeassistant.components.recorder.statistics import (
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
-from pytest_homeassistant_custom_component.components.recorder.common import (
+from custom_components.rcem.const import DOMAIN, URL
+
+from .ha import (
+    AiohttpClientMocker,
+    AiohttpClientMockResponse,
+    MockConfigEntry,
+    async_fire_time_changed,
     async_wait_recording_done,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
-
-from custom_components.rcem.const import DOMAIN, URL
 
 HTML = (Path(__file__).parent / "fixture_pse.html").read_text(encoding="utf-8")
 EXPORT = "sensor.grid_export"
@@ -202,10 +204,6 @@ async def test_rce_estimate(
         return 1000.0 if 40 <= q <= 56 else 0.0
 
     async def api(method, url, data):
-        from pytest_homeassistant_custom_component.test_util.aiohttp import (
-            AiohttpClientMockResponse,
-        )
-
         if url.path.endswith("rce-pln"):
             body = _api_rows(url, "rce_pln", rce)
         else:

@@ -1,4 +1,7 @@
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+# HA od 2026.11 podmienia httpx i musi to zrobić, zanim zaimportuje go wtyczka respx.
+addopts = "-p no:respx"
+pythonpath = ["."]
 testpaths = ["tests"]
